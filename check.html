@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Check · MindCheck</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="page-check">
+
+  <!-- ── Ambient orbs ── -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <!-- ── Navigation ── -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">🧠 MindCheck</a>
+    <a href="/" class="btn btn-nav">← Home</a>
+  </nav>
+
+  <!-- ── Form Wrapper ── -->
+  <main class="form-main">
+    <div class="form-card fade-in">
+
+      <!-- Header -->
+      <div class="form-header">
+        <h1 class="form-title">How are you <em>feeling today?</em></h1>
+        <p class="form-subtitle">Answer honestly — there are no right or wrong answers.</p>
+        <!-- Progress bar (visual only) -->
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-label" id="progressLabel">Question 1 of 4</p>
+      </div>
+
+      <!-- ── The Form ── -->
+      <form id="mentalForm" novalidate>
+
+        <!-- Q1: Mood -->
+        <div class="question-block active" data-question="1">
+          <label class="question-label">
+            <span class="q-num">01</span>
+            How would you describe your overall <strong>mood</strong> right now?
+          </label>
+          <div class="radio-group" role="radiogroup" aria-label="Mood">
+            <label class="radio-card">
+              <input type="radio" name="mood" value="happy" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">😄</span>
+                <span class="radio-text">Happy</span>
+                <span class="radio-desc">Feeling positive and upbeat</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="mood" value="neutral" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">😐</span>
+                <span class="radio-text">Neutral</span>
+                <span class="radio-desc">Neither good nor bad</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="mood" value="sad" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">😞</span>
+                <span class="radio-text">Sad</span>
+                <span class="radio-desc">Feeling low or down</span>
+              </span>
+            </label>
+          </div>
+          <p class="field-error hidden" id="error-mood">Please select your mood.</p>
+        </div>
+
+        <!-- Q2: Stress -->
+        <div class="question-block" data-question="2">
+          <label class="question-label">
+            <span class="q-num">02</span>
+            What is your current <strong>stress level</strong>?
+          </label>
+          <div class="radio-group" role="radiogroup" aria-label="Stress level">
+            <label class="radio-card">
+              <input type="radio" name="stress" value="low" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">🌿</span>
+                <span class="radio-text">Low</span>
+                <span class="radio-desc">Calm and relaxed</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="stress" value="medium" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">⚡</span>
+                <span class="radio-text">Medium</span>
+                <span class="radio-desc">Some pressure but manageable</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="stress" value="high" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">🔥</span>
+                <span class="radio-text">High</span>
+                <span class="radio-desc">Overwhelmed or anxious</span>
+              </span>
+            </label>
+          </div>
+          <p class="field-error hidden" id="error-stress">Please select your stress level.</p>
+        </div>
+
+        <!-- Q3: Sleep -->
+        <div class="question-block" data-question="3">
+          <label class="question-label">
+            <span class="q-num">03</span>
+            How was your <strong>sleep quality</strong> last night?
+          </label>
+          <div class="radio-group" role="radiogroup" aria-label="Sleep quality">
+            <label class="radio-card">
+              <input type="radio" name="sleep" value="good" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">🌙</span>
+                <span class="radio-text">Good</span>
+                <span class="radio-desc">Slept well and feel rested</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="sleep" value="average" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">💤</span>
+                <span class="radio-text">Average</span>
+                <span class="radio-desc">Okay but not fully rested</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="sleep" value="poor" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">😴</span>
+                <span class="radio-text">Poor</span>
+                <span class="radio-desc">Struggled to sleep or woke often</span>
+              </span>
+            </label>
+          </div>
+          <p class="field-error hidden" id="error-sleep">Please select your sleep quality.</p>
+        </div>
+
+        <!-- Q4: Energy -->
+        <div class="question-block" data-question="4">
+          <label class="question-label">
+            <span class="q-num">04</span>
+            How is your <strong>energy level</strong> today?
+          </label>
+          <div class="radio-group" role="radiogroup" aria-label="Energy level">
+            <label class="radio-card">
+              <input type="radio" name="energy" value="high" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">🚀</span>
+                <span class="radio-text">High</span>
+                <span class="radio-desc">Energised and motivated</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="energy" value="normal" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">🌤️</span>
+                <span class="radio-text">Normal</span>
+                <span class="radio-desc">Getting through the day fine</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="energy" value="low" required />
+              <span class="radio-visual">
+                <span class="radio-emoji">🔋</span>
+                <span class="radio-text">Low</span>
+                <span class="radio-desc">Tired and drained</span>
+              </span>
+            </label>
+          </div>
+          <p class="field-error hidden" id="error-energy">Please select your energy level.</p>
+        </div>
+
+        <!-- Navigation buttons -->
+        <div class="form-nav">
+          <button type="button" class="btn btn-ghost" id="btnBack" style="display:none;" onclick="prevQuestion()">
+            ← Back
+          </button>
+          <button type="button" class="btn btn-primary" id="btnNext" onclick="nextQuestion()">
+            Next →
+          </button>
+          <button type="submit" class="btn btn-primary" id="btnSubmit" style="display:none;">
+            <span id="submitText">See My Result</span>
+            <span id="submitSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Disclaimer -->
+      <p class="form-disclaimer">
+        ⚠️ This system is not a medical diagnosis tool.
+      </p>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Stability Checker System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="page-home">
+
+  <!-- ── Ambient background orbs ── -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- ── Navigation ── -->
+  <nav class="navbar">
+    <span class="nav-logo">🧠 MindCheck</span>
+    <a href="/check" class="btn btn-nav">Take the Test</a>
+  </nav>
+
+  <!-- ── Hero Section ── -->
+  <main class="hero">
+    <div class="hero-content fade-in">
+      <span class="hero-badge">Free · Anonymous · Instant</span>
+      <h1 class="hero-title">
+        Mental Stability<br />
+        <em>Checker System</em>
+      </h1>
+      <p class="hero-subtitle">
+        Answer four simple questions about how you're feeling today.
+        Get an instant, personalised snapshot of your mental wellbeing
+        — along with practical tips to help you thrive.
+      </p>
+
+      <div class="hero-cta">
+        <a href="/check" class="btn btn-primary">
+          Start Check &nbsp;→
+        </a>
+        <span class="hero-note">Takes about 60 seconds</span>
+      </div>
+
+      <!-- ── Feature Cards ── -->
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <h3>Focused Questions</h3>
+          <p>Four key areas: mood, stress, sleep, and energy.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Instant Results</h3>
+          <p>Your mental stability score is calculated immediately.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💡</span>
+          <h3>Personalised Tips</h3>
+          <p>Practical suggestions tailored to your responses.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Tips Section ── -->
+  <section class="tips-section">
+    <div class="tips-container">
+      <h2 class="section-title">Daily Mental Health Tips</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <span class="tip-num">01</span>
+          <p>Start each morning with 5 minutes of deep breathing before checking your phone.</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">02</span>
+          <p>Move your body for at least 20 minutes daily — even a walk counts.</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">03</span>
+          <p>Write down three things you're grateful for before bed each night.</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">04</span>
+          <p>Limit social media to defined time windows — digital boundaries protect your peace.</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">05</span>
+          <p>Stay hydrated. Dehydration directly affects focus and mood.</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-num">06</span>
+          <p>Reach out to someone you care about at least once a week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Disclaimer ── -->
+  <footer class="footer">
+    <div class="disclaimer">
+      ⚠️ <strong>Disclaimer:</strong> This system is not a medical diagnosis tool.
+      If you are experiencing serious mental health concerns, please consult a qualified
+      healthcare professional.
+    </div>
+    <p class="footer-copy">© 2024 Mental Stability Checker System · Built with Python &amp; Flask</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
